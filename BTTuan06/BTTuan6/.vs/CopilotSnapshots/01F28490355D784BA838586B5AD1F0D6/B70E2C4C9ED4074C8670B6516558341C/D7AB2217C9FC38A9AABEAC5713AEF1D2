@@ -1,0 +1,25 @@
+﻿using System;
+
+namespace UI
+{
+    public class SinhVien
+    {
+        public int Id { get; set; }
+
+        public string MaSV { get; set; } = "";
+
+        public string HoTen { get; set; } = "";
+
+        public DateTime NgaySinh { get; set; }
+
+        public string GioiTinh { get; set; } = "";
+
+        public double? DiemTB { get; set; }
+
+        // Khóa ngoại
+        public int KhoaId { get; set; }
+
+        // Quan hệ với Khoa
+        public Khoa? Khoa { get; set; }
+    }
+}

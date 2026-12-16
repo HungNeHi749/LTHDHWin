@@ -1,0 +1,388 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+namespace UI
+{
+    public class    FrmSinhVien : Form
+    {
+        // Khai báo các Control
+        private MenuStrip menuStrip;
+        private ToolStripMenuItem menuTep;
+        private ToolStripMenuItem menuDuLieu;
+
+        private Panel pnlHeader;
+        private Label lblTieuDe;
+
+        private SplitContainer splitContainer;
+        private GroupBox grpThongTin;
+
+        private Label lblMaSV;
+        private Label lblHoTen;
+        private Label lblNgaySinh;
+        private Label lblGioiTinh;
+        private Label lblDiemTB;
+
+        private TextBox txtMaSV;
+        private TextBox txtHoTen;
+        private TextBox txtDiemTB;
+
+        private DateTimePicker dtpNgaySinh;
+
+        private RadioButton rdoNam;
+        private RadioButton rdoNu;
+
+        private Button btnThem;
+        private Button btnSua;
+        private Button btnXoa;
+        private Button btnLamMoi;
+
+        private DataGridView dgvSinhVien;
+
+        private StatusStrip statusStrip;
+        private ToolStripStatusLabel lblTrangThai;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private ToolStripStatusLabel lblTongSoSinhVien;
+
+        public FrmSinhVien()
+        {
+            InitializeComponent();
+            var container = splitContainer!;
+            Shown += (_, _) =>
+                container.SplitterDistance = Math.Min(
+                    290,
+                    container.Width - container.Panel2MinSize - container.SplitterWidth);
+        }
+
+        private void InitializeComponent()
+        {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            menuStrip = new MenuStrip();
+            menuTep = new ToolStripMenuItem();
+            menuDuLieu = new ToolStripMenuItem();
+            pnlHeader = new Panel();
+            lblTieuDe = new Label();
+            splitContainer = new SplitContainer();
+            grpThongTin = new GroupBox();
+            txtMaSV = new TextBox();
+            txtHoTen = new TextBox();
+            dtpNgaySinh = new DateTimePicker();
+            rdoNam = new RadioButton();
+            rdoNu = new RadioButton();
+            txtDiemTB = new TextBox();
+            dgvSinhVien = new DataGridView();
+            statusStrip = new StatusStrip();
+            lblTrangThai = new ToolStripStatusLabel();
+            lblTongSoSinhVien = new ToolStripStatusLabel();
+            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn4 = new DataGridViewTextBoxColumn();
+            dataGridViewTextBoxColumn5 = new DataGridViewTextBoxColumn();
+            menuStrip.SuspendLayout();
+            pnlHeader.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)splitContainer).BeginInit();
+            splitContainer.Panel1.SuspendLayout();
+            splitContainer.Panel2.SuspendLayout();
+            splitContainer.SuspendLayout();
+            grpThongTin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvSinhVien).BeginInit();
+            statusStrip.SuspendLayout();
+            SuspendLayout();
+            // 
+            // menuStrip
+            // 
+            menuStrip.Items.AddRange(new ToolStripItem[] { menuTep, menuDuLieu });
+            menuStrip.Location = new Point(0, 0);
+            menuStrip.Name = "menuStrip";
+            menuStrip.Size = new Size(984, 24);
+            menuStrip.TabIndex = 3;
+            // 
+            // menuTep
+            // 
+            menuTep.Name = "menuTep";
+            menuTep.Size = new Size(39, 20);
+            menuTep.Text = "Tệp";
+            // 
+            // menuDuLieu
+            // 
+            menuDuLieu.Name = "menuDuLieu";
+            menuDuLieu.Size = new Size(56, 20);
+            menuDuLieu.Text = "Dữ liệu";
+            // 
+            // pnlHeader
+            // 
+            pnlHeader.BackColor = Color.FromArgb(232, 241, 255);
+            pnlHeader.Controls.Add(lblTieuDe);
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Location = new Point(0, 24);
+            pnlHeader.Name = "pnlHeader";
+            pnlHeader.Size = new Size(984, 75);
+            pnlHeader.TabIndex = 1;
+            // 
+            // lblTieuDe
+            // 
+            lblTieuDe.Dock = DockStyle.Fill;
+            lblTieuDe.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblTieuDe.ForeColor = Color.FromArgb(25, 75, 145);
+            lblTieuDe.Location = new Point(0, 0);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(984, 75);
+            lblTieuDe.TabIndex = 0;
+            lblTieuDe.Text = "🎓  QUẢN LÝ THÔNG TIN SINH VIÊN";
+            lblTieuDe.TextAlign = ContentAlignment.MiddleCenter;
+            lblTieuDe.Click += lblTieuDe_Click;
+            // 
+            // splitContainer
+            // 
+            splitContainer.BackColor = Color.White;
+            splitContainer.Dock = DockStyle.Fill;
+            splitContainer.FixedPanel = FixedPanel.Panel1;
+            splitContainer.Location = new Point(0, 99);
+            splitContainer.Name = "splitContainer";
+            // 
+            // splitContainer.Panel1
+            // 
+            splitContainer.Panel1.Controls.Add(grpThongTin);
+            // 
+            // splitContainer.Panel2
+            // 
+            splitContainer.Panel2.Controls.Add(dgvSinhVien);
+            splitContainer.Panel2.Padding = new Padding(5);
+            splitContainer.Size = new Size(984, 540);
+            splitContainer.TabIndex = 0;
+            // 
+            // grpThongTin
+            // 
+            grpThongTin.BackColor = Color.FromArgb(248, 249, 251);
+            grpThongTin.Controls.Add(txtMaSV);
+            grpThongTin.Controls.Add(txtHoTen);
+            grpThongTin.Controls.Add(dtpNgaySinh);
+            grpThongTin.Controls.Add(rdoNam);
+            grpThongTin.Controls.Add(rdoNu);
+            grpThongTin.Controls.Add(txtDiemTB);
+            grpThongTin.Dock = DockStyle.Fill;
+            grpThongTin.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            grpThongTin.Location = new Point(0, 0);
+            grpThongTin.Name = "grpThongTin";
+            grpThongTin.Padding = new Padding(10);
+            grpThongTin.Size = new Size(50, 540);
+            grpThongTin.TabIndex = 0;
+            grpThongTin.TabStop = false;
+            grpThongTin.Text = "Thông Tin Sinh Viên";
+            // 
+            // txtMaSV
+            // 
+            txtMaSV.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtMaSV.Location = new Point(15, 55);
+            txtMaSV.Name = "txtMaSV";
+            txtMaSV.Size = new Size(80, 23);
+            txtMaSV.TabIndex = 0;
+            // 
+            // txtHoTen
+            // 
+            txtHoTen.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtHoTen.Location = new Point(15, 120);
+            txtHoTen.Name = "txtHoTen";
+            txtHoTen.Size = new Size(80, 23);
+            txtHoTen.TabIndex = 1;
+            // 
+            // dtpNgaySinh
+            // 
+            dtpNgaySinh.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dtpNgaySinh.Format = DateTimePickerFormat.Short;
+            dtpNgaySinh.Location = new Point(15, 185);
+            dtpNgaySinh.Name = "dtpNgaySinh";
+            dtpNgaySinh.Size = new Size(80, 23);
+            dtpNgaySinh.TabIndex = 2;
+            // 
+            // rdoNam
+            // 
+            rdoNam.AutoSize = true;
+            rdoNam.Checked = true;
+            rdoNam.Location = new Point(15, 250);
+            rdoNam.Name = "rdoNam";
+            rdoNam.Size = new Size(51, 19);
+            rdoNam.TabIndex = 3;
+            rdoNam.TabStop = true;
+            rdoNam.Text = "Nam";
+            // 
+            // rdoNu
+            // 
+            rdoNu.AutoSize = true;
+            rdoNu.Location = new Point(85, 250);
+            rdoNu.Name = "rdoNu";
+            rdoNu.Size = new Size(42, 19);
+            rdoNu.TabIndex = 4;
+            rdoNu.Text = "Nữ";
+            // 
+            // txtDiemTB
+            // 
+            txtDiemTB.Location = new Point(15, 365);
+            txtDiemTB.Name = "txtDiemTB";
+            txtDiemTB.Size = new Size(110, 23);
+            txtDiemTB.TabIndex = 5;
+            // 
+            // dgvSinhVien
+            // 
+            dgvSinhVien.AllowUserToAddRows = false;
+            dgvSinhVien.AllowUserToDeleteRows = false;
+            dgvSinhVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvSinhVien.BackgroundColor = Color.White;
+            dgvSinhVien.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(25, 75, 145);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvSinhVien.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvSinhVien.ColumnHeadersHeight = 32;
+            dgvSinhVien.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3, dataGridViewTextBoxColumn4, dataGridViewTextBoxColumn5 });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(175, 210, 245);
+            dataGridViewCellStyle2.SelectionForeColor = Color.Black;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dgvSinhVien.DefaultCellStyle = dataGridViewCellStyle2;
+            dgvSinhVien.Dock = DockStyle.Fill;
+            dgvSinhVien.EnableHeadersVisualStyles = false;
+            dgvSinhVien.Location = new Point(5, 5);
+            dgvSinhVien.MultiSelect = false;
+            dgvSinhVien.Name = "dgvSinhVien";
+            dgvSinhVien.ReadOnly = true;
+            dgvSinhVien.RowHeadersVisible = false;
+            dgvSinhVien.RowTemplate.Height = 28;
+            dgvSinhVien.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvSinhVien.Size = new Size(920, 530);
+            dgvSinhVien.TabIndex = 0;
+            // 
+            // statusStrip
+            // 
+            statusStrip.Items.AddRange(new ToolStripItem[] { lblTrangThai, lblTongSoSinhVien });
+            statusStrip.Location = new Point(0, 639);
+            statusStrip.Name = "statusStrip";
+            statusStrip.Size = new Size(984, 22);
+            statusStrip.TabIndex = 2;
+            // 
+            // lblTrangThai
+            // 
+            lblTrangThai.Name = "lblTrangThai";
+            lblTrangThai.Size = new Size(54, 17);
+            lblTrangThai.Text = "Sẵn sàng";
+            // 
+            // lblTongSoSinhVien
+            // 
+            lblTongSoSinhVien.Name = "lblTongSoSinhVien";
+            lblTongSoSinhVien.Size = new Size(915, 17);
+            lblTongSoSinhVien.Spring = true;
+            lblTongSoSinhVien.Text = "Tổng số sinh viên: 1";
+            lblTongSoSinhVien.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            dataGridViewTextBoxColumn1.HeaderText = "Mã SV";
+            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            dataGridViewTextBoxColumn1.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            dataGridViewTextBoxColumn2.HeaderText = "Họ Tên";
+            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            dataGridViewTextBoxColumn2.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn3
+            // 
+            dataGridViewTextBoxColumn3.HeaderText = "Ngày sinh";
+            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
+            dataGridViewTextBoxColumn3.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn4
+            // 
+            dataGridViewTextBoxColumn4.HeaderText = "Giới tính";
+            dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
+            dataGridViewTextBoxColumn4.ReadOnly = true;
+            // 
+            // dataGridViewTextBoxColumn5
+            // 
+            dataGridViewTextBoxColumn5.HeaderText = "Điểm TB";
+            dataGridViewTextBoxColumn5.Name = "dataGridViewTextBoxColumn5";
+            dataGridViewTextBoxColumn5.ReadOnly = true;
+            // 
+            // FrmSinhVien
+            // 
+            BackColor = Color.White;
+            ClientSize = new Size(984, 661);
+            Controls.Add(splitContainer);
+            Controls.Add(pnlHeader);
+            Controls.Add(statusStrip);
+            Controls.Add(menuStrip);
+            Font = new Font("Segoe UI", 9F);
+            MainMenuStrip = menuStrip;
+            MinimumSize = new Size(850, 580);
+            Name = "FrmSinhVien";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản lý Sinh Viên";
+            menuStrip.ResumeLayout(false);
+            menuStrip.PerformLayout();
+            pnlHeader.ResumeLayout(false);
+            splitContainer.Panel1.ResumeLayout(false);
+            splitContainer.Panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)splitContainer).EndInit();
+            splitContainer.ResumeLayout(false);
+            grpThongTin.ResumeLayout(false);
+            grpThongTin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvSinhVien).EndInit();
+            statusStrip.ResumeLayout(false);
+            statusStrip.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        // Hàm tạo Label
+        private Label TaoLabel(string text, int x, int y)
+        {
+            Label lbl = new Label();
+
+            lbl.Text = text;
+            lbl.Location = new Point(x, y);
+            lbl.AutoSize = true;
+            lbl.Font = new Font("Segoe UI", 9);
+
+            return lbl;
+        }
+
+        // Hàm tạo Button
+        private Button TaoButton(string text, Color color, int x, int y)
+        {
+            Button btn = new Button();
+
+            btn.Text = text;
+            btn.Location = new Point(x, y);
+            btn.Size = new Size(110, 40);
+
+            btn.BackColor = color;
+            btn.ForeColor = Color.White;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+
+            btn.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+
+            return btn;
+        }
+
+        private void lblTieuDe_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

@@ -1,0 +1,358 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+namespace UI
+{
+    public class FrmSinhVien : Form
+    {
+        // Khai báo các Control
+        private MenuStrip menuStrip;
+        private ToolStripMenuItem menuTep;
+        private ToolStripMenuItem menuDuLieu;
+
+        private Panel pnlHeader;
+        private Label lblTieuDe;
+
+        private SplitContainer splitContainer;
+        private GroupBox grpThongTin;
+
+        private Label lblMaSV;
+        private Label lblHoTen;
+        private Label lblNgaySinh;
+        private Label lblGioiTinh;
+        private Label lblKhoa;
+        private Label lblDiemTB;
+
+        private TextBox txtMaSV;
+        private TextBox txtHoTen;
+        private TextBox txtDiemTB;
+
+        private DateTimePicker dtpNgaySinh;
+
+        private RadioButton rdoNam;
+        private RadioButton rdoNu;
+
+        private ComboBox cboKhoa;
+        private Button btnThemKhoa;
+
+        private Button btnThem;
+        private Button btnSua;
+        private Button btnXoa;
+        private Button btnLamMoi;
+
+        private DataGridView dgvSinhVien;
+
+        private StatusStrip statusStrip;
+        private ToolStripStatusLabel lblTrangThai;
+        private ToolStripStatusLabel lblTongSoSinhVien;
+
+        public FrmSinhVien()
+        {
+            InitializeComponent();
+            var container = splitContainer!;
+            Shown += (_, _) =>
+                container.SplitterDistance = Math.Min(
+                    290,
+                    container.Width - container.Panel2MinSize - container.SplitterWidth);
+        }
+
+        private void InitializeComponent()
+        {
+            // ================= FORM =================
+
+            this.Text = "Quản lý Sinh Viên";
+            this.Size = new Size(1000, 700);
+            this.MinimumSize = new Size(850, 580);
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.BackColor = Color.White;
+            this.Font = new Font("Segoe UI", 9);
+
+            // ================= MENU STRIP =================
+
+            menuStrip = new MenuStrip();
+
+            menuTep = new ToolStripMenuItem("Tệp");
+            menuDuLieu = new ToolStripMenuItem("Dữ liệu");
+
+            menuStrip.Items.Add(menuTep);
+            menuStrip.Items.Add(menuDuLieu);
+
+            // ================= HEADER =================
+
+            pnlHeader = new Panel();
+            pnlHeader.Dock = DockStyle.Top;
+            pnlHeader.Height = 75;
+            pnlHeader.BackColor = Color.FromArgb(232, 241, 255);
+
+            lblTieuDe = new Label();
+            lblTieuDe.Text = "🎓  QUẢN LÝ THÔNG TIN SINH VIÊN";
+            lblTieuDe.Font = new Font("Segoe UI", 16, FontStyle.Bold);
+            lblTieuDe.ForeColor = Color.FromArgb(25, 75, 145);
+            lblTieuDe.Dock = DockStyle.Fill;
+            lblTieuDe.TextAlign = ContentAlignment.MiddleCenter;
+
+            pnlHeader.Controls.Add(lblTieuDe);
+
+            // ================= SPLIT CONTAINER =================
+
+            splitContainer = new SplitContainer();
+
+            splitContainer.Dock = DockStyle.Fill;
+            splitContainer.Orientation = Orientation.Vertical;
+            splitContainer.FixedPanel = FixedPanel.Panel1;
+            splitContainer.BackColor = Color.White;
+
+            // ================= LEFT PANEL =================
+
+            grpThongTin = new GroupBox();
+
+            grpThongTin.Text = "Thông Tin Sinh Viên";
+            grpThongTin.Dock = DockStyle.Fill;
+            grpThongTin.Padding = new Padding(10);
+            grpThongTin.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+            grpThongTin.BackColor = Color.FromArgb(248, 249, 251);
+
+            // Label Mã SV
+            lblMaSV = TaoLabel("Mã SV:", 15, 30);
+
+            txtMaSV = new TextBox();
+            txtMaSV.Location = new Point(15, 55);
+            txtMaSV.Size = new Size(230, 25);
+            txtMaSV.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            // Label Họ tên
+            lblHoTen = TaoLabel("Họ Tên:", 15, 95);
+
+            txtHoTen = new TextBox();
+            txtHoTen.Location = new Point(15, 120);
+            txtHoTen.Size = new Size(230, 25);
+            txtHoTen.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            // Label Ngày sinh
+            lblNgaySinh = TaoLabel("Ngày sinh:", 15, 160);
+
+            dtpNgaySinh = new DateTimePicker();
+            dtpNgaySinh.Location = new Point(15, 185);
+            dtpNgaySinh.Size = new Size(230, 25);
+            dtpNgaySinh.Format = DateTimePickerFormat.Short;
+            dtpNgaySinh.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            // Label Giới tính
+            lblGioiTinh = TaoLabel("Giới tính:", 15, 225);
+
+            rdoNam = new RadioButton();
+            rdoNam.Text = "Nam";
+            rdoNam.Location = new Point(15, 250);
+            rdoNam.AutoSize = true;
+            rdoNam.Checked = true;
+
+            rdoNu = new RadioButton();
+            rdoNu.Text = "Nữ";
+            rdoNu.Location = new Point(85, 250);
+            rdoNu.AutoSize = true;
+
+            // Label Khoa
+            lblKhoa = TaoLabel("Khoa:", 15, 280);
+
+            cboKhoa = new ComboBox();
+            cboKhoa.Location = new Point(15, 305);
+            cboKhoa.Size = new Size(190, 25);
+            cboKhoa.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboKhoa.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            cboKhoa.Items.Add("Công nghệ thông tin");
+            cboKhoa.Items.Add("Kinh tế");
+            cboKhoa.Items.Add("Ngoại ngữ");
+            cboKhoa.Items.Add("Điện - Điện tử");
+
+            if (cboKhoa.Items.Count > 0)
+                cboKhoa.SelectedIndex = 0;
+
+            // Nút thêm khoa
+            btnThemKhoa = new Button();
+            btnThemKhoa.Text = "+";
+            btnThemKhoa.Location = new Point(210, 304);
+            btnThemKhoa.Size = new Size(35, 27);
+            btnThemKhoa.BackColor = Color.FromArgb(255, 190, 0);
+            btnThemKhoa.ForeColor = Color.Black;
+            btnThemKhoa.FlatStyle = FlatStyle.Flat;
+            btnThemKhoa.FlatAppearance.BorderSize = 0;
+            btnThemKhoa.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            btnThemKhoa.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            // Label Điểm TB
+            lblDiemTB = TaoLabel("Điểm TB:", 15, 340);
+
+            txtDiemTB = new TextBox();
+            txtDiemTB.Location = new Point(15, 365);
+            txtDiemTB.Size = new Size(110, 25);
+
+            // ================= BUTTONS =================
+
+            btnThem = TaoButton(
+                "+  Thêm",
+                Color.FromArgb(25, 145, 95),
+                15, 420);
+
+            btnSua = TaoButton(
+                "✎  Sửa",
+                Color.FromArgb(15, 105, 230),
+                140, 420);
+
+            btnXoa = TaoButton(
+                "✕  Xóa",
+                Color.FromArgb(220, 55, 70),
+                15, 465);
+
+            btnLamMoi = TaoButton(
+                "↻  Làm mới",
+                Color.FromArgb(105, 115, 125),
+                140, 465);
+
+            // Thêm Control vào GroupBox
+            grpThongTin.Controls.AddRange(new Control[]
+            {
+                lblMaSV, txtMaSV,
+                lblHoTen, txtHoTen,
+                lblNgaySinh, dtpNgaySinh,
+                lblGioiTinh, rdoNam, rdoNu,
+                lblKhoa, cboKhoa, btnThemKhoa,
+                lblDiemTB, txtDiemTB,
+                btnThem, btnSua, btnXoa, btnLamMoi
+            });
+
+            splitContainer.Panel1.Controls.Add(grpThongTin);
+
+            // ================= RIGHT PANEL =================
+
+            dgvSinhVien = new DataGridView();
+
+            dgvSinhVien.Dock = DockStyle.Fill;
+            dgvSinhVien.BackgroundColor = Color.White;
+            dgvSinhVien.BorderStyle = BorderStyle.None;
+
+            dgvSinhVien.AllowUserToAddRows = false;
+            dgvSinhVien.AllowUserToDeleteRows = false;
+            dgvSinhVien.ReadOnly = true;
+
+            dgvSinhVien.SelectionMode =
+                DataGridViewSelectionMode.FullRowSelect;
+
+            dgvSinhVien.MultiSelect = false;
+
+            dgvSinhVien.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvSinhVien.RowHeadersVisible = false;
+            dgvSinhVien.EnableHeadersVisualStyles = false;
+
+            dgvSinhVien.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(25, 75, 145);
+
+            dgvSinhVien.ColumnHeadersDefaultCellStyle.ForeColor =
+                Color.White;
+
+            dgvSinhVien.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Segoe UI", 9, FontStyle.Bold);
+
+            dgvSinhVien.ColumnHeadersHeight = 32;
+            dgvSinhVien.RowTemplate.Height = 28;
+
+            dgvSinhVien.DefaultCellStyle.Font =
+                new Font("Segoe UI", 9);
+
+            dgvSinhVien.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(175, 210, 245);
+
+            dgvSinhVien.DefaultCellStyle.SelectionForeColor =
+                Color.Black;
+
+            // Tạo 6 cột
+            dgvSinhVien.Columns.Add("MaSV", "Mã SV");
+            dgvSinhVien.Columns.Add("HoTen", "Họ Tên");
+            dgvSinhVien.Columns.Add("NgaySinh", "Ngày sinh");
+            dgvSinhVien.Columns.Add("GioiTinh", "Giới tính");
+            dgvSinhVien.Columns.Add("TenKhoa", "Tên Khoa");
+            dgvSinhVien.Columns.Add("DiemTB", "Điểm TB");
+
+            // Tỷ lệ chiều rộng các cột
+            dgvSinhVien.Columns["MaSV"].FillWeight = 100;
+            dgvSinhVien.Columns["HoTen"].FillWeight = 100;
+            dgvSinhVien.Columns["NgaySinh"].FillWeight = 95;
+            dgvSinhVien.Columns["GioiTinh"].FillWeight = 75;
+            dgvSinhVien.Columns["TenKhoa"].FillWeight = 125;
+            dgvSinhVien.Columns["DiemTB"].FillWeight = 65;
+
+            // Dữ liệu minh họa
+            dgvSinhVien.Rows.Add(
+                "24101212121",
+                "Nguyễn Văn A",
+                "05/01/2000",
+                "Nam",
+                "Công nghệ thông tin",
+                "8"
+            );
+
+            splitContainer.Panel2.Padding = new Padding(5);
+            splitContainer.Panel2.Controls.Add(dgvSinhVien);
+
+            // ================= STATUS STRIP =================
+
+            statusStrip = new StatusStrip();
+
+            lblTrangThai = new ToolStripStatusLabel();
+            lblTrangThai.Text = "Sẵn sàng";
+
+            lblTongSoSinhVien = new ToolStripStatusLabel();
+            lblTongSoSinhVien.Text = "Tổng số sinh viên: 1";
+            lblTongSoSinhVien.Spring = true;
+            lblTongSoSinhVien.TextAlign = ContentAlignment.MiddleRight;
+
+            statusStrip.Items.Add(lblTrangThai);
+            statusStrip.Items.Add(lblTongSoSinhVien);
+
+            // ================= ADD TO FORM =================
+
+            this.Controls.Add(splitContainer);
+            this.Controls.Add(pnlHeader);
+            this.Controls.Add(statusStrip);
+            this.Controls.Add(menuStrip);
+
+            this.MainMenuStrip = menuStrip;
+        }
+
+        // Hàm tạo Label
+        private Label TaoLabel(string text, int x, int y)
+        {
+            Label lbl = new Label();
+
+            lbl.Text = text;
+            lbl.Location = new Point(x, y);
+            lbl.AutoSize = true;
+            lbl.Font = new Font("Segoe UI", 9);
+
+            return lbl;
+        }
+
+        // Hàm tạo Button
+        private Button TaoButton(string text, Color color, int x, int y)
+        {
+            Button btn = new Button();
+
+            btn.Text = text;
+            btn.Location = new Point(x, y);
+            btn.Size = new Size(110, 40);
+
+            btn.BackColor = color;
+            btn.ForeColor = Color.White;
+
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.FlatAppearance.BorderSize = 0;
+
+            btn.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+            btn.Cursor = Cursors.Hand;
+
+            return btn;
+        }
+    }
+}
