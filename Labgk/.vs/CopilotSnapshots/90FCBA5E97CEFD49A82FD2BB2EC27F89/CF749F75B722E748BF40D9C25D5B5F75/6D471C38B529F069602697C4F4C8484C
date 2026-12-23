@@ -1,0 +1,10 @@
+﻿namespace QLTK.UI
+{
+    public partial class frmQuanLyTaiKhoan : Form
+    {
+        public frmQuanLyTaiKhoan()
+        {
+            InitializeComponent();
+        }
+    }
+}

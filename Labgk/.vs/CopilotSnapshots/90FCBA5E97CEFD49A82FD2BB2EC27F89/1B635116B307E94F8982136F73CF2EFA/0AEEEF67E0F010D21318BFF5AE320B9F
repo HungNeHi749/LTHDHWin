@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using QLTK.DAL;
+using QLTK.DAL.Models;
+
+namespace QLTK.BLL;
+
+public class GiaoDichBLL
+{
+    private readonly GiaoDichDAL gdDAL = new();
+    private readonly TaiKhoanDAL tkDAL = new();
+
+    public List<GiaoDich> LayGiaoDich() => gdDAL.LayTatCa();
+
+    public List<TaiKhoan> LayTaiKhoan() => tkDAL.LayTatCa();
+
+    public decimal SoDuCuoiKy(string stk)
+    {
+        var tk = tkDAL.LayTatCa().First(t => t.STK == stk);
+        return tk.SoDuDauKy +
+               gdDAL.LayTatCa().Where(g => g.STK == stk).Sum(g => (decimal)g.SoTien);
+    }
+
+    public void Them(string stk, string loai, string soTien, string noiDung)
+    {
+        if (!int.TryParse(soTien, out int tien) ||
+            tien < 1 || tien > 100000000)
+            throw new ArgumentException("Vui lòng nhập số tiền từ 1-100000000!");
+
+        if (loai == "Rút tiền" && tien > SoDuCuoiKy(stk))
+            throw new InvalidOperationException("Tài khoản không đủ số tiền để rút!");
+
+        if (loai != "Nhận tiền" && loai != "Rút tiền")
+            throw new ArgumentException("Loại giao dịch không hợp lệ!");
+
+        gdDAL.Them(new GiaoDich
+        {
+            STK = stk,
+            SoTien = loai == "Rút tiền" ? -tien : tien,
+            NoiDung = noiDung
+        });
+    }
+}

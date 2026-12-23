@@ -1,0 +1,194 @@
+﻿namespace QLTK.UI
+{
+    partial class FrmSaoKe
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            components = new System.ComponentModel.Container();
+            lblTaiKhoan = new Label();
+            cboTaiKhoan = new ComboBox();
+            btnXem = new Button();
+            reportPanel = new Panel();
+            lblTenNganHang = new Label();
+            lblTieuDeBaoCao = new Label();
+            lblSoTaiKhoan = new Label();
+            dgvSaoKe = new DataGridView();
+            colId = new DataGridViewTextBoxColumn();
+            colSoTien = new DataGridViewTextBoxColumn();
+            colNoiDung = new DataGridViewTextBoxColumn();
+            ((System.ComponentModel.ISupportInitialize)dgvSaoKe).BeginInit();
+            reportPanel.SuspendLayout();
+            SuspendLayout();
+            // 
+            // lblTaiKhoan
+            // 
+            lblTaiKhoan.AutoSize = true;
+            lblTaiKhoan.Location = new Point(24, 22);
+            lblTaiKhoan.Name = "lblTaiKhoan";
+            lblTaiKhoan.Size = new Size(37, 15);
+            lblTaiKhoan.Text = "Số TK";
+            // 
+            // cboTaiKhoan
+            // 
+            cboTaiKhoan.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboTaiKhoan.FormattingEnabled = true;
+            cboTaiKhoan.Items.AddRange(new object[] { "1111111746", "1111111812" });
+            cboTaiKhoan.Location = new Point(73, 18);
+            cboTaiKhoan.Name = "cboTaiKhoan";
+            cboTaiKhoan.Size = new Size(230, 23);
+            cboTaiKhoan.TabIndex = 0;
+            cboTaiKhoan.SelectedIndex = 0;
+            // 
+            // btnXem
+            // 
+            btnXem.Location = new Point(319, 16);
+            btnXem.Name = "btnXem";
+            btnXem.Size = new Size(90, 29);
+            btnXem.TabIndex = 1;
+            btnXem.Text = "Xem";
+            btnXem.UseVisualStyleBackColor = true;
+            // 
+            // reportPanel
+            // 
+            reportPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            reportPanel.BackColor = Color.White;
+            reportPanel.BorderStyle = BorderStyle.FixedSingle;
+            reportPanel.Controls.Add(lblTenNganHang);
+            reportPanel.Controls.Add(lblTieuDeBaoCao);
+            reportPanel.Controls.Add(lblSoTaiKhoan);
+            reportPanel.Controls.Add(dgvSaoKe);
+            reportPanel.Location = new Point(18, 62);
+            reportPanel.Name = "reportPanel";
+            reportPanel.Size = new Size(944, 520);
+            // 
+            // lblTenNganHang
+            // 
+            lblTenNganHang.AutoSize = true;
+            lblTenNganHang.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lblTenNganHang.ForeColor = Color.FromArgb(35, 55, 82);
+            lblTenNganHang.Location = new Point(35, 28);
+            lblTenNganHang.Name = "lblTenNganHang";
+            lblTenNganHang.Size = new Size(352, 20);
+            lblTenNganHang.Text = "VCB - Ngân hàng TMCP Ngoại thương Việt Nam";
+            // 
+            // lblTieuDeBaoCao
+            // 
+            lblTieuDeBaoCao.Anchor = AnchorStyles.Top;
+            lblTieuDeBaoCao.AutoSize = true;
+            lblTieuDeBaoCao.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            lblTieuDeBaoCao.ForeColor = Color.FromArgb(35, 55, 82);
+            lblTieuDeBaoCao.Location = new Point(356, 92);
+            lblTieuDeBaoCao.Name = "lblTieuDeBaoCao";
+            lblTieuDeBaoCao.Size = new Size(232, 28);
+            lblTieuDeBaoCao.Text = "Chi tiết các giao dịch";
+            // 
+            // lblSoTaiKhoan
+            // 
+            lblSoTaiKhoan.Anchor = AnchorStyles.Top;
+            lblSoTaiKhoan.AutoSize = true;
+            lblSoTaiKhoan.Font = new Font("Segoe UI", 10F, FontStyle.Italic);
+            lblSoTaiKhoan.Location = new Point(395, 132);
+            lblSoTaiKhoan.Name = "lblSoTaiKhoan";
+            lblSoTaiKhoan.Size = new Size(132, 19);
+            lblSoTaiKhoan.Text = "Tài khoản: 1111111746";
+            // 
+            // dgvSaoKe
+            // 
+            dgvSaoKe.AllowUserToAddRows = false;
+            dgvSaoKe.AllowUserToDeleteRows = false;
+            dgvSaoKe.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvSaoKe.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvSaoKe.BackgroundColor = Color.White;
+            dgvSaoKe.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvSaoKe.Columns.AddRange(new DataGridViewColumn[] { colId, colSoTien, colNoiDung });
+            dgvSaoKe.Location = new Point(160, 184);
+            dgvSaoKe.Name = "dgvSaoKe";
+            dgvSaoKe.ReadOnly = true;
+            dgvSaoKe.RowHeadersVisible = false;
+            dgvSaoKe.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvSaoKe.Size = new Size(620, 300);
+            // 
+            // colId
+            // 
+            colId.DataPropertyName = "Id";
+            colId.HeaderText = "Id";
+            colId.Name = "colId";
+            colId.ReadOnly = true;
+            colId.FillWeight = 20;
+            // 
+            // colSoTien
+            // 
+            colSoTien.DataPropertyName = "SoTien";
+            colSoTien.HeaderText = "Số tiền";
+            colSoTien.Name = "colSoTien";
+            colSoTien.ReadOnly = true;
+            colSoTien.FillWeight = 25;
+            // 
+            // colNoiDung
+            // 
+            colNoiDung.DataPropertyName = "NoiDung";
+            colNoiDung.HeaderText = "Nội dung";
+            colNoiDung.Name = "colNoiDung";
+            colNoiDung.ReadOnly = true;
+            // 
+            // FrmSaoKe
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(240, 240, 240);
+            ClientSize = new Size(980, 600);
+            Controls.Add(reportPanel);
+            Controls.Add(btnXem);
+            Controls.Add(cboTaiKhoan);
+            Controls.Add(lblTaiKhoan);
+            Font = new Font("Segoe UI", 9F);
+            MinimumSize = new Size(800, 500);
+            Name = "FrmSaoKe";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Thống kê";
+            ((System.ComponentModel.ISupportInitialize)dgvSaoKe).EndInit();
+            reportPanel.ResumeLayout(false);
+            reportPanel.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        private Label lblTaiKhoan;
+        private ComboBox cboTaiKhoan;
+        private Button btnXem;
+        private Panel reportPanel;
+        private Label lblTenNganHang;
+        private Label lblTieuDeBaoCao;
+        private Label lblSoTaiKhoan;
+        private DataGridView dgvSaoKe;
+        private DataGridViewTextBoxColumn colId;
+        private DataGridViewTextBoxColumn colSoTien;
+        private DataGridViewTextBoxColumn colNoiDung;
+
+        #endregion
+    }
+}

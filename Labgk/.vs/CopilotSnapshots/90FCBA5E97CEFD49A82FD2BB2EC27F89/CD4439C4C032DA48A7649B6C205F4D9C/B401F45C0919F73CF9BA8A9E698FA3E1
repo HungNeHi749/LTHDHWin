@@ -1,0 +1,30 @@
+﻿using QLTK.BLL;
+
+namespace QLTK.UI
+public partial class frmQuanLyGiaoDich : Form
+{
+    private readonly GiaoDichBLL gdBLL = new();
+
+    public frmQuanLyGiaoDich()
+    {
+        InitializeComponent();
+        Load += frmQuanLyGiaoDich_Load;
+    }
+
+    private void frmQuanLyGiaoDich_Load(object? sender, EventArgs e)
+    {
+        cboSTK.DataSource = gdBLL.LayDanhSachSTK();
+
+        cboGD.Items.Clear();
+        cboGD.Items.AddRange(new[] { "Nhận tiền", "Rút tiền" });
+        cboGD.SelectedIndex = 0;
+
+        dgvGiaoDich.AutoGenerateColumns = false;
+        dgvGiaoDich.DataSource = gdBLL.LayDanhSachHienThi();
+    }
+
+    private void dgvGiaoDich_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    {
+
+    }
+}

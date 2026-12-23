@@ -1,0 +1,143 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\LTHDHWin\\GK\\Labgk\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|d:\\lthdhwin\\gk\\labgk\\qltk.ui\\frmquanlygiaodich.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|solutionrelative:qltk.ui\\frmquanlygiaodich.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|d:\\lthdhwin\\gk\\labgk\\qltk.ui\\frmquanlygiaodich.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|solutionrelative:qltk.ui\\frmquanlygiaodich.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|d:\\lthdhwin\\gk\\labgk\\qltk.ui\\frmsaoke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|solutionrelative:qltk.ui\\frmsaoke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AEED596C-DC13-4508-A9C1-13A73C81D6B0}|QLTK.DAL\\QLTK.DAL.csproj|d:\\lthdhwin\\gk\\labgk\\qltk.dal\\taikhoandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AEED596C-DC13-4508-A9C1-13A73C81D6B0}|QLTK.DAL\\QLTK.DAL.csproj|solutionrelative:qltk.dal\\taikhoandal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|d:\\lthdhwin\\gk\\labgk\\qltk.ui\\frmsaoke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BB3DC0A6-EAB1-44C2-B1C8-DE0F120383BF}|QLTK.UI\\QLTK.UI.csproj|solutionrelative:qltk.ui\\frmsaoke.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84C1AD0A-633E-441C-9267-5A8ECF5A8196}|QLTK.BLL\\QLTK.BLL.csproj|d:\\lthdhwin\\gk\\labgk\\qltk.bll\\giaodichbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84C1AD0A-633E-441C-9267-5A8ECF5A8196}|QLTK.BLL\\QLTK.BLL.csproj|solutionrelative:qltk.bll\\giaodichbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{84C1AD0A-633E-441C-9267-5A8ECF5A8196}|QLTK.BLL\\QLTK.BLL.csproj|d:\\lthdhwin\\gk\\labgk\\qltk.bll\\taikhoanbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{84C1AD0A-633E-441C-9267-5A8ECF5A8196}|QLTK.BLL\\QLTK.BLL.csproj|solutionrelative:qltk.bll\\taikhoanbll.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmQuanLyGiaoDich.cs",
+              "DocumentMoniker": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\frmQuanLyGiaoDich.cs",
+              "RelativeDocumentMoniker": "QLTK.UI\\frmQuanLyGiaoDich.cs",
+              "ToolTip": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\frmQuanLyGiaoDich.cs",
+              "RelativeToolTip": "QLTK.UI\\frmQuanLyGiaoDich.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAmwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T03:15:53.905Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmQuanLyGiaoDich.cs [Design]",
+              "DocumentMoniker": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\frmQuanLyGiaoDich.cs",
+              "RelativeDocumentMoniker": "QLTK.UI\\frmQuanLyGiaoDich.cs",
+              "ToolTip": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\frmQuanLyGiaoDich.cs [Design]",
+              "RelativeToolTip": "QLTK.UI\\frmQuanLyGiaoDich.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T03:15:47.014Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmSaoKe.cs",
+              "DocumentMoniker": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\FrmSaoKe.cs",
+              "RelativeDocumentMoniker": "QLTK.UI\\FrmSaoKe.cs",
+              "ToolTip": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\FrmSaoKe.cs",
+              "RelativeToolTip": "QLTK.UI\\FrmSaoKe.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAIwAgAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T03:11:49.926Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FrmSaoKe.cs [Design]",
+              "DocumentMoniker": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\FrmSaoKe.cs",
+              "RelativeDocumentMoniker": "QLTK.UI\\FrmSaoKe.cs",
+              "ToolTip": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.UI\\FrmSaoKe.cs [Design]",
+              "RelativeToolTip": "QLTK.UI\\FrmSaoKe.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T03:09:29.462Z",
+              "EditorCaption": " [Design]",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TaiKhoanBLL.cs",
+              "DocumentMoniker": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.BLL\\TaiKhoanBLL.cs",
+              "RelativeDocumentMoniker": "QLTK.BLL\\TaiKhoanBLL.cs",
+              "ToolTip": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.BLL\\TaiKhoanBLL.cs",
+              "RelativeToolTip": "QLTK.BLL\\TaiKhoanBLL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T02:21:53.237Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "GiaoDichBLL.cs",
+              "DocumentMoniker": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.BLL\\GiaoDichBLL.cs",
+              "RelativeDocumentMoniker": "QLTK.BLL\\GiaoDichBLL.cs",
+              "ToolTip": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.BLL\\GiaoDichBLL.cs",
+              "RelativeToolTip": "QLTK.BLL\\GiaoDichBLL.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAkAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T02:20:44.788Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "TaiKhoanDAL.cs",
+              "DocumentMoniker": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.DAL\\TaiKhoanDAL.cs",
+              "RelativeDocumentMoniker": "QLTK.DAL\\TaiKhoanDAL.cs",
+              "ToolTip": "D:\\LTHDHWin\\GK\\Labgk\\QLTK.DAL\\TaiKhoanDAL.cs",
+              "RelativeToolTip": "QLTK.DAL\\TaiKhoanDAL.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-23T02:20:28.252Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

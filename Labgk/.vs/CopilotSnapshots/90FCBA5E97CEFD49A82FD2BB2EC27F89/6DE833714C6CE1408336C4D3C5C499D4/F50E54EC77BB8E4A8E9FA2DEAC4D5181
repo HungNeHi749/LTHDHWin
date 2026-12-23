@@ -1,0 +1,72 @@
+﻿using QLTK.BLL;
+
+namespace QLTK.UI
+{
+    public partial class FrmSaoKe : Form
+    {
+        private readonly GiaoDichBLL gdBLL = new();
+
+        public FrmSaoKe()
+        {
+            InitializeComponent();
+            Load += FrmSaoKe_Load;
+            btnXem.Click += btnXem_Click;
+        }
+
+        private void FrmSaoKe_Load(object? sender, EventArgs e)
+        {
+            try
+            {
+                var taiKhoans = gdBLL.LayTaiKhoan();
+                cboTaiKhoan.DisplayMember = nameof(TaiKhoanInfo.STK);
+                cboTaiKhoan.ValueMember = nameof(TaiKhoanInfo.STK);
+                cboTaiKhoan.DataSource = taiKhoans;
+                btnXem.Enabled = taiKhoans.Count > 0;
+                dgvSaoKe.AutoGenerateColumns = false;
+            }
+            catch (LoiTruyCapDuLieuException ex)
+            {
+                btnXem.Enabled = false;
+                HienThiLoiDuLieu("Không thể tải danh sách tài khoản.", ex);
+            }
+            catch (InvalidOperationException ex)
+            {
+                btnXem.Enabled = false;
+                HienThiLoiDuLieu("Không thể khởi tạo danh sách tài khoản.", ex);
+            }
+        }
+
+        private void btnXem_Click(object? sender, EventArgs e)
+        {
+            if (cboTaiKhoan.SelectedItem is not TaiKhoanInfo taiKhoan)
+            {
+                MessageBox.Show(this, "Vui lòng chọn tài khoản!", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                lblTenNganHang.Text = taiKhoan.TenNH;
+                lblSoTaiKhoan.Text = $"Tài khoản: {taiKhoan.STK}";
+                dgvSaoKe.DataSource = gdBLL.LayGiaoDichTheoTaiKhoan(taiKhoan.STK)
+                    .Select(g => new { g.Id, g.SoTien, g.NoiDung })
+                    .ToList();
+            }
+            catch (LoiTruyCapDuLieuException ex)
+            {
+                HienThiLoiDuLieu("Không thể tải giao dịch cho tài khoản đã chọn.", ex);
+            }
+            catch (InvalidOperationException ex)
+            {
+                HienThiLoiDuLieu("Không thể hiển thị sao kê.", ex);
+            }
+        }
+
+        private void HienThiLoiDuLieu(string noiDung, Exception ex)
+        {
+            MessageBox.Show(this, $"{noiDung}{Environment.NewLine}{ex.GetBaseException().Message}",
+                "Lỗi cơ sở dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+}

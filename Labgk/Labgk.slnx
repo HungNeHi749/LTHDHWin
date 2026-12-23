@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="QLTK.BLL/QLTK.BLL.csproj" Id="84c1ad0a-633e-441c-9267-5a8ecf5a8196" />
+  <Project Path="QLTK.DAL/QLTK.DAL.csproj" Id="aeed596c-dc13-4508-a9c1-13a73c81d6b0" />
+  <Project Path="QLTK.UI/QLTK.UI.csproj" Id="bb3dc0a6-eab1-44c2-b1c8-de0f120383bf" />
+</Solution>

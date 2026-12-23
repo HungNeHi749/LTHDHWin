@@ -1,0 +1,98 @@
+﻿using QLTK.DAL;
+using QLTK.DAL.Models;
+
+namespace QLTK.BLL;
+
+public class GiaoDichBLL
+{
+    private readonly GiaoDichDAL gdDAL = new();
+    private readonly TaiKhoanDAL tkDAL = new();
+
+    public List<GiaoDichInfo> LayGiaoDich() => gdDAL.LayTatCa().Select(ToInfo).ToList();
+
+    public List<GiaoDichInfo> LayGiaoDichNhanTien() => gdDAL.LayTatCa()
+        .Where(g => g.SoTien > 0)
+        .Select(ToInfo)
+        .ToList();
+
+    public List<GiaoDichInfo> LayGiaoDichTheoTaiKhoan(string stk)
+    {
+        if (string.IsNullOrWhiteSpace(stk))
+            throw new ArgumentException("Vui lòng chọn tài khoản!", nameof(stk));
+
+        return gdDAL.LayTheoTaiKhoan(stk).Select(ToInfo).ToList();
+    }
+
+    public List<TaiKhoanInfo> LayTaiKhoan() => tkDAL.LayTatCa()
+        .Select(t => new TaiKhoanInfo(t.STK, t.TenNH, t.SoDuDauKy))
+        .ToList();
+
+    public decimal SoDuCuoiKy(string stk)
+    {
+        var taiKhoan = tkDAL.LayTatCa().FirstOrDefault(t => t.STK == stk)
+            ?? throw new ArgumentException("Tài khoản không tồn tại!", nameof(stk));
+
+        return taiKhoan.SoDuDauKy +
+               gdDAL.LayTheoTaiKhoan(stk).Sum(g => (decimal)g.SoTien);
+    }
+
+    public List<TaiKhoanSoDuInfo> LaySoDuCuoiKyTatCa()
+    {
+        var taiKhoans = tkDAL.LayTatCa();
+        var tongGiaoDichTheoTaiKhoan = gdDAL.LayTatCa()
+            .GroupBy(g => g.STK)
+            .ToDictionary(gr => gr.Key, gr => gr.Sum(g => (decimal)g.SoTien));
+
+        return taiKhoans.Select((taiKhoan, index) =>
+        {
+            tongGiaoDichTheoTaiKhoan.TryGetValue(taiKhoan.STK, out var tongGiaoDich);
+            return new TaiKhoanSoDuInfo(
+                index + 1,
+                taiKhoan.STK,
+                taiKhoan.SoDuDauKy + tongGiaoDich);
+        }).ToList();
+    }
+
+    public void Them(string stk, string loai, string soTien, string noiDung)
+    {
+        if (!int.TryParse(soTien, out int tien) || tien < 1 || tien > 100000000)
+            throw new ArgumentException("Vui lòng nhập số tiền từ 1-100000000!", nameof(soTien));
+
+        if (loai != "Nhận tiền" && loai != "Rút tiền")
+            throw new ArgumentException("Loại giao dịch không hợp lệ!", nameof(loai));
+
+        if (string.IsNullOrWhiteSpace(stk))
+            throw new ArgumentException("Vui lòng chọn tài khoản!", nameof(stk));
+
+        if (noiDung?.Length > 255)
+            throw new ArgumentException("Nội dung không được vượt quá 255 ký tự!", nameof(noiDung));
+
+        var taiKhoan = tkDAL.LayTatCa().FirstOrDefault(t => t.STK == stk)
+            ?? throw new ArgumentException("Tài khoản không tồn tại!", nameof(stk));
+
+        if (loai == "Rút tiền")
+        {
+            var soDuCuoiKy = taiKhoan.SoDuDauKy +
+                gdDAL.LayTheoTaiKhoan(stk).Sum(g => (decimal)g.SoTien);
+
+            if (tien > soDuCuoiKy)
+                throw new InvalidOperationException("Tài khoản không đủ số tiền để rút!");
+        }
+
+        gdDAL.Them(new GiaoDich
+        {
+            STK = stk,
+            SoTien = loai == "Rút tiền" ? -tien : tien,
+            NoiDung = string.IsNullOrWhiteSpace(noiDung) ? null : noiDung.Trim()
+        });
+    }
+
+    private static GiaoDichInfo ToInfo(GiaoDich giaoDich) =>
+        new(giaoDich.Id, giaoDich.SoTien, giaoDich.NoiDung, giaoDich.STK);
+}
+
+public sealed record GiaoDichInfo(int Id, int SoTien, string? NoiDung, string STK);
+
+public sealed record TaiKhoanInfo(string STK, string TenNH, decimal SoDuDauKy);
+
+public sealed record TaiKhoanSoDuInfo(int STT, string STK, decimal SoDuCuoiKy);

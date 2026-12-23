@@ -1,0 +1,387 @@
+﻿namespace QLTK.UI
+{
+    partial class frmQuanLyTaiKhoan
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+                components.Dispose();
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            headerPanel = new Panel();
+            lblSubtitle = new Label();
+            lblTitle = new Label();
+            contentPanel = new Panel();
+            accountsPanel = new Panel();
+            dgvTaiKhoan = new DataGridView();
+            listHeaderPanel = new Panel();
+            lblDanhSach = new Label();
+            txtTimKiem = new TextBox();
+            lblTimKiem = new Label();
+            detailPanel = new Panel();
+            btnLamMoi = new Button();
+            btnXoa = new Button();
+            btnSua = new Button();
+            btnThem = new Button();
+            txtSoDuDauKy = new TextBox();
+            lblSoDuDauKy = new Label();
+            txtTenNH = new TextBox();
+            lblTenNH = new Label();
+            txtSTK = new TextBox();
+            lblSTK = new Label();
+            lblThongTin = new Label();
+            footerPanel = new Panel();
+            lblTrangThai = new Label();
+            headerPanel.SuspendLayout();
+            contentPanel.SuspendLayout();
+            accountsPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvTaiKhoan).BeginInit();
+            listHeaderPanel.SuspendLayout();
+            detailPanel.SuspendLayout();
+            footerPanel.SuspendLayout();
+            SuspendLayout();
+            // 
+            // headerPanel
+            // 
+            headerPanel.BackColor = Color.FromArgb(25, 48, 87);
+            headerPanel.Controls.Add(lblSubtitle);
+            headerPanel.Controls.Add(lblTitle);
+            headerPanel.Dock = DockStyle.Top;
+            headerPanel.Location = new Point(0, 0);
+            headerPanel.Name = "headerPanel";
+            headerPanel.Padding = new Padding(28, 14, 20, 12);
+            headerPanel.Size = new Size(1100, 88);
+            // 
+            // lblSubtitle
+            // 
+            lblSubtitle.AutoSize = true;
+            lblSubtitle.Font = new Font("Segoe UI", 9F);
+            lblSubtitle.ForeColor = Color.FromArgb(205, 218, 237);
+            lblSubtitle.Location = new Point(31, 52);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(224, 15);
+            lblSubtitle.Text = "Theo dõi và quản lý thông tin tài khoản";
+            // 
+            // lblTitle
+            // 
+            lblTitle.AutoSize = true;
+            lblTitle.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.White;
+            lblTitle.Location = new Point(26, 12);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(237, 37);
+            lblTitle.Text = "Quản lý tài khoản";
+            // 
+            // contentPanel
+            // 
+            contentPanel.BackColor = Color.FromArgb(244, 247, 251);
+            contentPanel.Controls.Add(accountsPanel);
+            contentPanel.Controls.Add(detailPanel);
+            contentPanel.Dock = DockStyle.Fill;
+            contentPanel.Padding = new Padding(24, 22, 24, 18);
+            contentPanel.Location = new Point(0, 88);
+            contentPanel.Name = "contentPanel";
+            contentPanel.Size = new Size(1100, 512);
+            // 
+            // accountsPanel
+            // 
+            accountsPanel.BackColor = Color.White;
+            accountsPanel.Controls.Add(dgvTaiKhoan);
+            accountsPanel.Controls.Add(listHeaderPanel);
+            accountsPanel.Dock = DockStyle.Fill;
+            accountsPanel.Location = new Point(360, 22);
+            accountsPanel.Name = "accountsPanel";
+            accountsPanel.Padding = new Padding(18);
+            accountsPanel.Size = new Size(716, 472);
+            // 
+            // dgvTaiKhoan
+            // 
+            dgvTaiKhoan.AllowUserToAddRows = false;
+            dgvTaiKhoan.AllowUserToDeleteRows = false;
+            dgvTaiKhoan.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTaiKhoan.BackgroundColor = Color.White;
+            dgvTaiKhoan.BorderStyle = BorderStyle.None;
+            dgvTaiKhoan.ColumnHeadersHeight = 40;
+            dgvTaiKhoan.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvTaiKhoan.Columns.AddRange(new DataGridViewColumn[] { colSTK, colTenNH, colSoDu });
+            dgvTaiKhoan.Dock = DockStyle.Fill;
+            dgvTaiKhoan.EnableHeadersVisualStyles = false;
+            dgvTaiKhoan.GridColor = Color.FromArgb(232, 237, 244);
+            dgvTaiKhoan.Location = new Point(18, 100);
+            dgvTaiKhoan.MultiSelect = false;
+            dgvTaiKhoan.Name = "dgvTaiKhoan";
+            dgvTaiKhoan.ReadOnly = true;
+            dgvTaiKhoan.RowHeadersVisible = false;
+            dgvTaiKhoan.RowTemplate.Height = 38;
+            dgvTaiKhoan.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTaiKhoan.Size = new Size(680, 354);
+            dgvTaiKhoan.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvTaiKhoan.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 242, 248);
+            dgvTaiKhoan.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(44, 59, 79);
+            dgvTaiKhoan.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvTaiKhoan.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            dgvTaiKhoan.DefaultCellStyle.SelectionBackColor = Color.FromArgb(225, 237, 252);
+            dgvTaiKhoan.DefaultCellStyle.SelectionForeColor = Color.FromArgb(25, 48, 87);
+            // 
+            // listHeaderPanel
+            // 
+            listHeaderPanel.Controls.Add(lblDanhSach);
+            listHeaderPanel.Controls.Add(txtTimKiem);
+            listHeaderPanel.Controls.Add(lblTimKiem);
+            listHeaderPanel.Dock = DockStyle.Top;
+            listHeaderPanel.Location = new Point(18, 18);
+            listHeaderPanel.Name = "listHeaderPanel";
+            listHeaderPanel.Size = new Size(680, 82);
+            // 
+            // lblDanhSach
+            // 
+            lblDanhSach.AutoSize = true;
+            lblDanhSach.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblDanhSach.ForeColor = Color.FromArgb(37, 51, 71);
+            lblDanhSach.Location = new Point(0, 2);
+            lblDanhSach.Name = "lblDanhSach";
+            lblDanhSach.Size = new Size(175, 25);
+            lblDanhSach.Text = "Danh sách tài khoản";
+            // 
+            // txtTimKiem
+            // 
+            txtTimKiem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            txtTimKiem.BorderStyle = BorderStyle.FixedSingle;
+            txtTimKiem.Font = new Font("Segoe UI", 9F);
+            txtTimKiem.Location = new Point(415, 43);
+            txtTimKiem.Name = "txtTimKiem";
+            txtTimKiem.PlaceholderText = "Nhập số tài khoản hoặc tên ngân hàng";
+            txtTimKiem.Size = new Size(265, 23);
+            // 
+            // lblTimKiem
+            // 
+            lblTimKiem.AutoSize = true;
+            lblTimKiem.Font = new Font("Segoe UI", 9F);
+            lblTimKiem.ForeColor = Color.FromArgb(92, 105, 122);
+            lblTimKiem.Location = new Point(342, 46);
+            lblTimKiem.Name = "lblTimKiem";
+            lblTimKiem.Size = new Size(57, 15);
+            lblTimKiem.Text = "Tìm kiếm";
+            // 
+            // detailPanel
+            // 
+            detailPanel.BackColor = Color.White;
+            detailPanel.Controls.Add(btnLamMoi);
+            detailPanel.Controls.Add(btnXoa);
+            detailPanel.Controls.Add(btnSua);
+            detailPanel.Controls.Add(btnThem);
+            detailPanel.Controls.Add(txtSoDuDauKy);
+            detailPanel.Controls.Add(lblSoDuDauKy);
+            detailPanel.Controls.Add(txtTenNH);
+            detailPanel.Controls.Add(lblTenNH);
+            detailPanel.Controls.Add(txtSTK);
+            detailPanel.Controls.Add(lblSTK);
+            detailPanel.Controls.Add(lblThongTin);
+            detailPanel.Dock = DockStyle.Left;
+            detailPanel.Location = new Point(24, 22);
+            detailPanel.Name = "detailPanel";
+            detailPanel.Padding = new Padding(20);
+            detailPanel.Size = new Size(336, 472);
+            // 
+            // btnLamMoi
+            // 
+            btnLamMoi.BackColor = Color.FromArgb(239, 243, 248);
+            btnLamMoi.FlatAppearance.BorderSize = 0;
+            btnLamMoi.FlatStyle = FlatStyle.Flat;
+            btnLamMoi.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnLamMoi.ForeColor = Color.FromArgb(54, 70, 91);
+            btnLamMoi.Location = new Point(174, 391);
+            btnLamMoi.Name = "btnLamMoi";
+            btnLamMoi.Size = new Size(137, 38);
+            btnLamMoi.Text = "Làm mới";
+            btnLamMoi.UseVisualStyleBackColor = false;
+            // 
+            // btnXoa
+            // 
+            btnXoa.BackColor = Color.FromArgb(255, 241, 240);
+            btnXoa.FlatAppearance.BorderSize = 0;
+            btnXoa.FlatStyle = FlatStyle.Flat;
+            btnXoa.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnXoa.ForeColor = Color.FromArgb(178, 55, 48);
+            btnXoa.Location = new Point(20, 391);
+            btnXoa.Name = "btnXoa";
+            btnXoa.Size = new Size(137, 38);
+            btnXoa.Text = "Xóa";
+            btnXoa.UseVisualStyleBackColor = false;
+            // 
+            // btnSua
+            // 
+            btnSua.BackColor = Color.FromArgb(237, 243, 251);
+            btnSua.FlatAppearance.BorderSize = 0;
+            btnSua.FlatStyle = FlatStyle.Flat;
+            btnSua.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnSua.ForeColor = Color.FromArgb(36, 83, 142);
+            btnSua.Location = new Point(174, 337);
+            btnSua.Name = "btnSua";
+            btnSua.Size = new Size(137, 38);
+            btnSua.Text = "Cập nhật";
+            btnSua.UseVisualStyleBackColor = false;
+            // 
+            // btnThem
+            // 
+            btnThem.BackColor = Color.FromArgb(37, 99, 168);
+            btnThem.FlatAppearance.BorderSize = 0;
+            btnThem.FlatStyle = FlatStyle.Flat;
+            btnThem.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnThem.ForeColor = Color.White;
+            btnThem.Location = new Point(20, 337);
+            btnThem.Name = "btnThem";
+            btnThem.Size = new Size(137, 38);
+            btnThem.Text = "Thêm tài khoản";
+            btnThem.UseVisualStyleBackColor = false;
+            // 
+            // txtSoDuDauKy
+            // 
+            txtSoDuDauKy.BorderStyle = BorderStyle.FixedSingle;
+            txtSoDuDauKy.Font = new Font("Segoe UI", 10F);
+            txtSoDuDauKy.Location = new Point(20, 278);
+            txtSoDuDauKy.Name = "txtSoDuDauKy";
+            txtSoDuDauKy.PlaceholderText = "Nhập số dư ban đầu";
+            txtSoDuDauKy.Size = new Size(291, 25);
+            // 
+            // lblSoDuDauKy
+            // 
+            lblSoDuDauKy.AutoSize = true;
+            lblSoDuDauKy.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSoDuDauKy.ForeColor = Color.FromArgb(65, 78, 96);
+            lblSoDuDauKy.Location = new Point(20, 254);
+            lblSoDuDauKy.Name = "lblSoDuDauKy";
+            lblSoDuDauKy.Size = new Size(81, 15);
+            lblSoDuDauKy.Text = "Số dư đầu kỳ";
+            // 
+            // txtTenNH
+            // 
+            txtTenNH.BorderStyle = BorderStyle.FixedSingle;
+            txtTenNH.Font = new Font("Segoe UI", 10F);
+            txtTenNH.Location = new Point(20, 207);
+            txtTenNH.Name = "txtTenNH";
+            txtTenNH.PlaceholderText = "Nhập tên ngân hàng";
+            txtTenNH.Size = new Size(291, 25);
+            // 
+            // lblTenNH
+            // 
+            lblTenNH.AutoSize = true;
+            lblTenNH.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTenNH.ForeColor = Color.FromArgb(65, 78, 96);
+            lblTenNH.Location = new Point(20, 183);
+            lblTenNH.Name = "lblTenNH";
+            lblTenNH.Size = new Size(86, 15);
+            lblTenNH.Text = "Tên ngân hàng";
+            // 
+            // txtSTK
+            // 
+            txtSTK.BorderStyle = BorderStyle.FixedSingle;
+            txtSTK.Font = new Font("Segoe UI", 10F);
+            txtSTK.Location = new Point(20, 136);
+            txtSTK.Name = "txtSTK";
+            txtSTK.PlaceholderText = "Nhập số tài khoản";
+            txtSTK.Size = new Size(291, 25);
+            // 
+            // lblSTK
+            // 
+            lblSTK.AutoSize = true;
+            lblSTK.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSTK.ForeColor = Color.FromArgb(65, 78, 96);
+            lblSTK.Location = new Point(20, 112);
+            lblSTK.Name = "lblSTK";
+            lblSTK.Size = new Size(75, 15);
+            lblSTK.Text = "Số tài khoản";
+            // 
+            // lblThongTin
+            // 
+            lblThongTin.AutoSize = true;
+            lblThongTin.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblThongTin.ForeColor = Color.FromArgb(37, 51, 71);
+            lblThongTin.Location = new Point(20, 22);
+            lblThongTin.Name = "lblThongTin";
+            lblThongTin.Size = new Size(178, 25);
+            lblThongTin.Text = "Thông tin tài khoản";
+            // 
+            // footerPanel
+            // 
+            footerPanel.BackColor = Color.FromArgb(25, 48, 87);
+            footerPanel.Controls.Add(lblTrangThai);
+            footerPanel.Dock = DockStyle.Bottom;
+            footerPanel.Location = new Point(0, 600);
+            footerPanel.Name = "footerPanel";
+            footerPanel.Padding = new Padding(24, 8, 24, 8);
+            footerPanel.Size = new Size(1100, 32);
+            // 
+            // lblTrangThai
+            // 
+            lblTrangThai.AutoSize = true;
+            lblTrangThai.Dock = DockStyle.Left;
+            lblTrangThai.Font = new Font("Segoe UI", 8.5F);
+            lblTrangThai.ForeColor = Color.FromArgb(220, 230, 243);
+            lblTrangThai.Location = new Point(24, 8);
+            lblTrangThai.Name = "lblTrangThai";
+            lblTrangThai.Size = new Size(122, 15);
+            lblTrangThai.Text = "Sẵn sàng quản lý tài khoản";
+            // 
+            // frmQuanLyTaiKhoan
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(244, 247, 251);
+            ClientSize = new Size(1100, 632);
+            Controls.Add(contentPanel);
+            Controls.Add(footerPanel);
+            Controls.Add(headerPanel);
+            Font = new Font("Segoe UI", 9F);
+            MinimumSize = new Size(980, 600);
+            Name = "frmQuanLyTaiKhoan";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản lý tài khoản";
+            headerPanel.ResumeLayout(false);
+            headerPanel.PerformLayout();
+            contentPanel.ResumeLayout(false);
+            accountsPanel.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvTaiKhoan).EndInit();
+            listHeaderPanel.ResumeLayout(false);
+            listHeaderPanel.PerformLayout();
+            detailPanel.ResumeLayout(false);
+            detailPanel.PerformLayout();
+            footerPanel.ResumeLayout(false);
+            footerPanel.PerformLayout();
+            ResumeLayout(false);
+        }
+
+        private Panel headerPanel;
+        private Label lblSubtitle;
+        private Label lblTitle;
+        private Panel contentPanel;
+        private Panel accountsPanel;
+        private DataGridView dgvTaiKhoan;
+        private Panel listHeaderPanel;
+        private Label lblDanhSach;
+        private TextBox txtTimKiem;
+        private Label lblTimKiem;
+        private Panel detailPanel;
+        private Button btnLamMoi;
+        private Button btnXoa;
+        private Button btnSua;
+        private Button btnThem;
+        private TextBox txtSoDuDauKy;
+        private Label lblSoDuDauKy;
+        private TextBox txtTenNH;
+        private Label lblTenNH;
+        private TextBox txtSTK;
+        private Label lblSTK;
+        private Label lblThongTin;
+        private Panel footerPanel;
+        private Label lblTrangThai;
+        private DataGridViewTextBoxColumn colSTK = new() { Name = "colSTK", HeaderText = "Số tài khoản", DataPropertyName = "STK", FillWeight = 25 };
+        private DataGridViewTextBoxColumn colTenNH = new() { Name = "colTenNH", HeaderText = "Tên ngân hàng", DataPropertyName = "TenNH", FillWeight = 50 };
+        private DataGridViewTextBoxColumn colSoDu = new() { Name = "colSoDu", HeaderText = "Số dư đầu kỳ", DataPropertyName = "SoDuDauKy", FillWeight = 25 };
+    }
+}

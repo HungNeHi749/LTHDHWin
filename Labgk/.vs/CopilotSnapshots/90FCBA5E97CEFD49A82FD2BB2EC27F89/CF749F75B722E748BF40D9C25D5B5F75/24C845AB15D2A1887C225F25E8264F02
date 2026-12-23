@@ -1,0 +1,369 @@
+﻿namespace QLTK.UI
+{
+    partial class frmQuanLyGiaoDich
+    {
+        /// <summary>
+        ///  Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        ///  Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        ///  Required method for Designer support - do not modify
+        ///  the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            menuStrip1 = new MenuStrip();
+            nmuChucNang = new ToolStripMenuItem();
+            mnuGuiTien = new ToolStripMenuItem();
+            mnuSoDu = new ToolStripMenuItem();
+            mnuBaoCao = new ToolStripMenuItem();
+            headerPanel = new Panel();
+            lblPhuDe = new Label();
+            inputPanel = new Panel();
+            lblMucNhap = new Label();
+            lblTaiKhoan = new Label();
+            lblLoai = new Label();
+            lblSoTien = new Label();
+            lblNoiDung = new Label();
+            listPanel = new Panel();
+            lblDanhSach = new Label();
+            dgvGiaoDich = new DataGridView();
+            lblTieuDe = new Label();
+            cboTaiKhoan = new ComboBox();
+            cboLoaiGiaoDich = new ComboBox();
+            txtSoTien = new TextBox();
+            txtNoiDung = new TextBox();
+            btnLuu = new Button();
+            btnLamMoi = new Button();
+            lblSoDu = new Label();
+            menuStrip1.SuspendLayout();
+            headerPanel.SuspendLayout();
+            inputPanel.SuspendLayout();
+            listPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvGiaoDich).BeginInit();
+            SuspendLayout();
+            // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { nmuChucNang });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(1100, 24);
+            menuStrip1.TabIndex = 0;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // nmuChucNang
+            // 
+            nmuChucNang.DropDownItems.AddRange(new ToolStripItem[] { mnuGuiTien, mnuSoDu, mnuBaoCao });
+            nmuChucNang.Name = "nmuChucNang";
+            nmuChucNang.Size = new Size(77, 20);
+            nmuChucNang.Text = "Chức năng";
+            // 
+            // mnuGuiTien
+            // 
+            mnuGuiTien.Name = "mnuGuiTien";
+            mnuGuiTien.ShortcutKeys = Keys.F1;
+            mnuGuiTien.Text = "Các giao dịch Gửi Tiền";
+            // 
+            // mnuSoDu
+            // 
+            mnuSoDu.Name = "mnuSoDu";
+            mnuSoDu.ShortcutKeys = Keys.F2;
+            mnuSoDu.Text = "Số Dư Cuối Kỳ";
+            // 
+            // mnuBaoCao
+            // 
+            mnuBaoCao.Name = "mnuBaoCao";
+            mnuBaoCao.ShortcutKeys = Keys.Control | Keys.R;
+            mnuBaoCao.Text = "Xuất Báo cáo";
+            // 
+            // headerPanel
+            // 
+            headerPanel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            headerPanel.BackColor = Color.FromArgb(25, 48, 87);
+            headerPanel.Controls.Add(lblSoDu);
+            headerPanel.Controls.Add(lblPhuDe);
+            headerPanel.Controls.Add(lblTieuDe);
+            headerPanel.Location = new Point(0, 24);
+            headerPanel.Name = "headerPanel";
+            headerPanel.Size = new Size(1100, 96);
+            // 
+            // lblTieuDe
+            // 
+            lblTieuDe.AutoSize = true;
+            lblTieuDe.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            lblTieuDe.ForeColor = Color.White;
+            lblTieuDe.Location = new Point(28, 13);
+            lblTieuDe.Name = "lblTieuDe";
+            lblTieuDe.Size = new Size(298, 41);
+            lblTieuDe.Text = "Quản lý giao dịch";
+            // 
+            // lblPhuDe
+            // 
+            lblPhuDe.AutoSize = true;
+            lblPhuDe.Font = new Font("Segoe UI", 10F);
+            lblPhuDe.ForeColor = Color.FromArgb(205, 218, 237);
+            lblPhuDe.Location = new Point(33, 59);
+            lblPhuDe.Name = "lblPhuDe";
+            lblPhuDe.Size = new Size(231, 19);
+            lblPhuDe.Text = "Ghi nhận và theo dõi biến động số dư";
+            // 
+            // lblSoDu
+            // 
+            lblSoDu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblSoDu.AutoSize = true;
+            lblSoDu.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lblSoDu.ForeColor = Color.White;
+            lblSoDu.Location = new Point(822, 38);
+            lblSoDu.Name = "lblSoDu";
+            lblSoDu.Text = "Số dư cuối kỳ: --";
+            // 
+            // inputPanel
+            // 
+            inputPanel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            inputPanel.BackColor = Color.White;
+            inputPanel.Controls.Add(lblMucNhap);
+            inputPanel.Controls.Add(lblTaiKhoan);
+            inputPanel.Controls.Add(cboTaiKhoan);
+            inputPanel.Controls.Add(lblLoai);
+            inputPanel.Controls.Add(cboLoaiGiaoDich);
+            inputPanel.Controls.Add(lblSoTien);
+            inputPanel.Controls.Add(txtSoTien);
+            inputPanel.Controls.Add(lblNoiDung);
+            inputPanel.Controls.Add(txtNoiDung);
+            inputPanel.Controls.Add(btnLuu);
+            inputPanel.Controls.Add(btnLamMoi);
+            inputPanel.Location = new Point(24, 140);
+            inputPanel.Name = "inputPanel";
+            inputPanel.Size = new Size(1052, 176);
+            // 
+            // lblMucNhap
+            // 
+            lblMucNhap.AutoSize = true;
+            lblMucNhap.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblMucNhap.ForeColor = Color.FromArgb(37, 51, 71);
+            lblMucNhap.Location = new Point(20, 14);
+            lblMucNhap.Name = "lblMucNhap";
+            lblMucNhap.Size = new Size(176, 25);
+            lblMucNhap.Text = "Thông tin giao dịch";
+            // 
+            // lblTaiKhoan
+            // 
+            lblTaiKhoan.AutoSize = true;
+            lblTaiKhoan.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblTaiKhoan.ForeColor = Color.FromArgb(65, 78, 96);
+            lblTaiKhoan.Location = new Point(20, 48);
+            lblTaiKhoan.Name = "lblTaiKhoan";
+            lblTaiKhoan.Text = "Tài khoản";
+            // 
+            // cboTaiKhoan
+            // 
+            cboTaiKhoan.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboTaiKhoan.Font = new Font("Segoe UI", 10F);
+            cboTaiKhoan.Location = new Point(20, 68);
+            cboTaiKhoan.Name = "cboTaiKhoan";
+            cboTaiKhoan.Size = new Size(350, 25);
+            // 
+            // lblLoai
+            // 
+            lblLoai.AutoSize = true;
+            lblLoai.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblLoai.ForeColor = Color.FromArgb(65, 78, 96);
+            lblLoai.Location = new Point(390, 48);
+            lblLoai.Name = "lblLoai";
+            lblLoai.Text = "Loại giao dịch";
+            // 
+            // cboLoaiGiaoDich
+            // 
+            cboLoaiGiaoDich.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboLoaiGiaoDich.Font = new Font("Segoe UI", 10F);
+            cboLoaiGiaoDich.Location = new Point(390, 68);
+            cboLoaiGiaoDich.Name = "cboLoaiGiaoDich";
+            cboLoaiGiaoDich.Size = new Size(180, 25);
+            // 
+            // lblSoTien
+            // 
+            lblSoTien.AutoSize = true;
+            lblSoTien.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSoTien.ForeColor = Color.FromArgb(65, 78, 96);
+            lblSoTien.Location = new Point(590, 48);
+            lblSoTien.Name = "lblSoTien";
+            lblSoTien.Text = "Số tiền (đ)";
+            // 
+            // txtSoTien
+            // 
+            txtSoTien.BorderStyle = BorderStyle.FixedSingle;
+            txtSoTien.Font = new Font("Segoe UI", 10F);
+            txtSoTien.Location = new Point(590, 68);
+            txtSoTien.Name = "txtSoTien";
+            txtSoTien.PlaceholderText = "Nhập số tiền";
+            txtSoTien.Size = new Size(190, 25);
+            // 
+            // lblNoiDung
+            // 
+            lblNoiDung.AutoSize = true;
+            lblNoiDung.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblNoiDung.ForeColor = Color.FromArgb(65, 78, 96);
+            lblNoiDung.Location = new Point(20, 109);
+            lblNoiDung.Name = "lblNoiDung";
+            lblNoiDung.Text = "Nội dung";
+            // 
+            // txtNoiDung
+            // 
+            txtNoiDung.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtNoiDung.BorderStyle = BorderStyle.FixedSingle;
+            txtNoiDung.Font = new Font("Segoe UI", 10F);
+            txtNoiDung.Location = new Point(20, 130);
+            txtNoiDung.Name = "txtNoiDung";
+            txtNoiDung.PlaceholderText = "Mô tả giao dịch (không bắt buộc)";
+            txtNoiDung.Size = new Size(660, 25);
+            // 
+            // btnLuu
+            // 
+            btnLuu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLuu.BackColor = Color.FromArgb(37, 99, 168);
+            btnLuu.FlatAppearance.BorderSize = 0;
+            btnLuu.FlatStyle = FlatStyle.Flat;
+            btnLuu.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnLuu.ForeColor = Color.White;
+            btnLuu.Location = new Point(807, 124);
+            btnLuu.Name = "btnLuu";
+            btnLuu.Size = new Size(110, 36);
+            btnLuu.Text = "Lưu giao dịch";
+            btnLuu.UseVisualStyleBackColor = false;
+            // 
+            // btnLamMoi
+            // 
+            btnLamMoi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnLamMoi.BackColor = Color.FromArgb(239, 243, 248);
+            btnLamMoi.FlatAppearance.BorderSize = 0;
+            btnLamMoi.FlatStyle = FlatStyle.Flat;
+            btnLamMoi.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnLamMoi.ForeColor = Color.FromArgb(54, 70, 91);
+            btnLamMoi.Location = new Point(927, 124);
+            btnLamMoi.Name = "btnLamMoi";
+            btnLamMoi.Size = new Size(105, 36);
+            btnLamMoi.Text = "Làm mới";
+            btnLamMoi.UseVisualStyleBackColor = false;
+            // 
+            // listPanel
+            // 
+            listPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            listPanel.BackColor = Color.White;
+            listPanel.Controls.Add(dgvGiaoDich);
+            listPanel.Controls.Add(lblDanhSach);
+            listPanel.Location = new Point(24, 336);
+            listPanel.Name = "listPanel";
+            listPanel.Padding = new Padding(18);
+            listPanel.Size = new Size(1052, 334);
+            // 
+            // lblDanhSach
+            // 
+            lblDanhSach.AutoSize = true;
+            lblDanhSach.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            lblDanhSach.ForeColor = Color.FromArgb(37, 51, 71);
+            lblDanhSach.Location = new Point(18, 14);
+            lblDanhSach.Name = "lblDanhSach";
+            lblDanhSach.Size = new Size(198, 25);
+            lblDanhSach.Text = "Danh sách giao dịch";
+            // 
+            // dgvGiaoDich
+            // 
+            dgvGiaoDich.AllowUserToAddRows = false;
+            dgvGiaoDich.AllowUserToDeleteRows = false;
+            dgvGiaoDich.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvGiaoDich.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvGiaoDich.BackgroundColor = Color.White;
+            dgvGiaoDich.BorderStyle = BorderStyle.None;
+            dgvGiaoDich.ColumnHeadersHeight = 40;
+            dgvGiaoDich.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dgvGiaoDich.EnableHeadersVisualStyles = false;
+            dgvGiaoDich.GridColor = Color.FromArgb(232, 237, 244);
+            dgvGiaoDich.Location = new Point(18, 52);
+            dgvGiaoDich.MultiSelect = false;
+            dgvGiaoDich.Name = "dgvGiaoDich";
+            dgvGiaoDich.ReadOnly = true;
+            dgvGiaoDich.RowHeadersVisible = false;
+            dgvGiaoDich.RowTemplate.Height = 36;
+            dgvGiaoDich.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvGiaoDich.Size = new Size(1016, 264);
+            dgvGiaoDich.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(237, 242, 248);
+            dgvGiaoDich.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(44, 59, 79);
+            dgvGiaoDich.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvGiaoDich.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            dgvGiaoDich.DefaultCellStyle.SelectionBackColor = Color.FromArgb(225, 237, 252);
+            dgvGiaoDich.DefaultCellStyle.SelectionForeColor = Color.FromArgb(25, 48, 87);
+            // 
+            // frmQuanLyGiaoDich
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(244, 247, 251);
+            ClientSize = new Size(1100, 700);
+            Controls.Add(listPanel);
+            Controls.Add(inputPanel);
+            Controls.Add(headerPanel);
+            Controls.Add(menuStrip1);
+            Font = new Font("Segoe UI", 9F);
+            MainMenuStrip = menuStrip1;
+            MinimumSize = new Size(980, 650);
+            Name = "frmQuanLyGiaoDich";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Quản lý giao dịch";
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
+            headerPanel.ResumeLayout(false);
+            headerPanel.PerformLayout();
+            inputPanel.ResumeLayout(false);
+            inputPanel.PerformLayout();
+            listPanel.ResumeLayout(false);
+            listPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvGiaoDich).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem nmuChucNang;
+        private ToolStripMenuItem mnuGuiTien;
+        private ToolStripMenuItem mnuSoDu;
+        private ToolStripMenuItem mnuBaoCao;
+        private ComboBox cboTaiKhoan;
+        private ComboBox cboLoaiGiaoDich;
+        private TextBox txtSoTien;
+        private TextBox txtNoiDung;
+        private Button btnLuu;
+        private Button btnLamMoi;
+        private DataGridView dgvGiaoDich;
+        private Label lblTieuDe;
+        private Label lblSoDu;
+        private Label lblPhuDe;
+        private Label lblMucNhap;
+        private Label lblTaiKhoan;
+        private Label lblLoai;
+        private Label lblSoTien;
+        private Label lblNoiDung;
+        private Label lblDanhSach;
+        private Panel headerPanel;
+        private Panel inputPanel;
+        private Panel listPanel;
+    }
+}

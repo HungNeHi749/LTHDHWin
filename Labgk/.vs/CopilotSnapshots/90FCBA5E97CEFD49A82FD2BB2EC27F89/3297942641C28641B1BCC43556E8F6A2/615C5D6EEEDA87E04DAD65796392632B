@@ -1,0 +1,105 @@
+﻿using QLTK.BLL;
+using QLTK.DAL.Models;
+
+namespace QLTK.UI
+{
+    public partial class frmQuanLyGiaoDich : Form
+    {
+        private readonly GiaoDichBLL bll = new();
+
+        public frmQuanLyGiaoDich()
+        {
+            InitializeComponent();
+            Load += frmQuanLyGiaoDich_Load;
+
+            mnuGuiTien.Click += (_, _) => ChonLoaiGiaoDich("Nhận tiền");
+            mnuSoDu.Click += (_, _) => HienThiSoDu();
+            mnuBaoCao.Click += (_, _) => HienThiDanhSachGiaoDich();
+            btnLuu.Click += btnLuu_Click;
+            btnLamMoi.Click += (_, _) => LamMoiForm();
+        }
+
+        private void frmQuanLyGiaoDich_Load(object? sender, EventArgs e)
+        {
+            cboLoaiGiaoDich.Items.Clear();
+            cboLoaiGiaoDich.Items.AddRange(["Nhận tiền", "Rút tiền"]);
+
+            cboTaiKhoan.Items.Clear();
+            foreach (var taiKhoan in bll.LayTaiKhoan())
+                cboTaiKhoan.Items.Add(taiKhoan.STK);
+
+            LamMoiForm();
+        }
+
+        private void ChonLoaiGiaoDich(string loai)
+        {
+            cboLoaiGiaoDich.SelectedItem = loai;
+            txtSoTien.Focus();
+        }
+
+        private void HienThiSoDu()
+        {
+            if (cboTaiKhoan.SelectedItem is not string stk)
+            {
+                MessageBox.Show("Vui lòng chọn tài khoản!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var soDu = bll.SoDuCuoiKy(stk);
+            lblSoDu.Text = $"Số dư cuối kỳ: {soDu:N0} đ";
+        }
+
+        private void HienThiDanhSachGiaoDich()
+        {
+            dgvGiaoDich.DataSource = bll.LayGiaoDich()
+                .Select(g => new
+                {
+                    g.Id,
+                    g.STK,
+                    Loai = g.SoTien >= 0 ? "Nhận tiền" : "Rút tiền",
+                    SoTien = g.SoTien,
+                    g.NoiDung
+                }).ToList();
+        }
+
+        private void btnLuu_Click(object? sender, EventArgs e)
+        {
+            if (cboTaiKhoan.SelectedItem is not string stk)
+            {
+                MessageBox.Show("Vui lòng chọn tài khoản!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (cboLoaiGiaoDich.SelectedItem is not string loai)
+            {
+                MessageBox.Show("Vui lòng chọn loại giao dịch!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                bll.Them(stk, loai, txtSoTien.Text.Trim(), txtNoiDung.Text.Trim());
+                MessageBox.Show("Lưu giao dịch thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                LamMoiForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void LamMoiForm()
+        {
+            txtSoTien.Clear();
+            txtNoiDung.Clear();
+            lblSoDu.Text = "Số dư cuối kỳ: --";
+
+            if (cboTaiKhoan.Items.Count > 0 && cboTaiKhoan.SelectedIndex < 0)
+                cboTaiKhoan.SelectedIndex = 0;
+
+            HienThiDanhSachGiaoDich();
+            if (cboTaiKhoan.SelectedItem is string stk)
+                lblSoDu.Text = $"Số dư cuối kỳ: {bll.SoDuCuoiKy(stk):N0} đ";
+        }
+    }
+}
